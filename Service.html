@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    :root{
+  --bg: #f7f9fb;
+  --accent: #1572A1;
+  --muted: #555;
+  --card: #ffffff;
+  --radius: 8px;
+  --container: 1000px;
+  --gap: 1.25rem;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:#222;
+  line-height:1.5;
+}
+
+.container{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.site-header{
+  background: linear-gradient(90deg, #0b5b78 0%, #1572A1 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+}
+
+.brand{
+  margin:0;
+  font-size:1.25rem;
+  padding:0.75rem 0;
+}
+
+.main-nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:1rem;
+}
+
+.main-nav a{
+  color: white;
+  text-decoration:none;
+  padding:0.6rem 0.8rem;
+  display:inline-block;
+  border-radius:6px;
+}
+
+.main-nav a:hover{ background: rgba(255,255,255,0.08) }
+
+.nav-toggle{
+  display:none;
+  background:transparent;
+  border:0;
+  color:white;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+/* Hero */
+.hero{
+  padding:3.5rem 0;
+  background: linear-gradient(180deg, rgba(21,114,161,0.08), transparent 60%);
+  text-align:center;
+}
+
+.hero .lead{ color:var(--muted); font-size:1.125rem }
+
+/* content blocks */
+.content-block{
+  background: var(--card);
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(16,24,40,0.04);
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:0.75rem;
+}
+table th, table td{
+  padding:0.6rem;
+  border:1px solid #eee;
+  text-align:left;
+  font-size:0.95rem;
+}
+
+/* form */
+.contact-form label{
+  display:block;
+  margin-bottom:0.6rem;
+}
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:0.6rem;
+  border:1px solid #ddd;
+  border-radius:6px;
+  margin-top:0.25rem;
+}
+.contact-form button{
+  margin-top:0.5rem;
+  padding:0.6rem 1rem;
+  border:0;
+  background:var(--accent);
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+/* footer */
+.site-footer{
+  padding:1rem 0;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 720px){
+  .main-nav{ display:none }
+  .nav-toggle{ display:block }
+  .main-nav.open{ display:block; background:transparent; margin-top:0.5rem }
+  .main-nav ul{ flex-direction:column; gap:0.25rem; }
+  .header-inner{ align-items:flex-start; }
+}
+  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CareCentre Pharmacy</title>
+  <link rel="stylesheet" href="service.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">CareCentre Pharmacy</h1>
+
+      <nav class="main-nav" id="mainNav">
+        <ul>
+         <li ><a href="Index.html">Home </a></li>
+        <li ><a href="Product.html">Products </a></li>
+        <li ><a href="Company.html"> Company</a></li>
+        <li ><a href="Service.html">Services</a></li>
+        <li ><a href="Contacts.html">Contacts</a></li>
+                    
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" aria-controls="mainNav" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="services" class="container content-block">
+      <h2>Services</h2>
+      <ol>
+        <li>Prescription filling</li>
+        <li>Medication counseling</li>
+        <li>Home delivery</li>
+      </ol>
+    </section>
+    <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 CareCentre Pharmacy</p>
+    </div>
+  </footer>
+
+  <script>
+    // Small script to toggle mobile nav
+    const btn = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('mainNav');
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
